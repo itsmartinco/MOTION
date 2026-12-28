@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101311"><meta name="description" content="MOTION — tu diario de entrenamiento híbrido">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>MOTION — Training OS</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="brand">MOTION<span>.</span></div><div class="eyebrow">YOUR PERSONAL TRAINING OS</div></div><div class="avatar">M</div></header>
+<main>
+<section id="home" class="page active">
+  <div class="welcome"><div class="eyebrow">LUNES · TU RESUMEN</div><h1>Construye tu<br><em>progreso.</em></h1><p class="muted">Un día cada vez. Un objetivo cada vez.</p></div>
+  <div class="stats-grid">
+    <article class="stat"><span>SESIONES ESTA SEMANA</span><strong id="weekSessions">0</strong><small>de 4 planificadas</small></article>
+    <article class="stat"><span>RETOS ACTIVOS</span><strong id="activeChallenges">0</strong><small>en marcha</small></article>
+  </div>
+  <div class="section-head"><h2>Hoy</h2><span class="pill lime">PLAN DEL DÍA</span></div>
+  <article class="feature-card"><div class="card-top"><span class="tag">ENTRENAMIENTO</span><span class="muted">30–45 MIN</span></div><h3 id="todayTitle">Fuerza + calistenia A</h3><p class="muted" id="todayDesc">Fuerza general y control corporal.</p><button class="primary" onclick="openWorkout()">EMPEZAR ENTRENAMIENTO <b>→</b></button></article>
+  <div class="section-head"><h2>Tus retos</h2><button class="text-btn" onclick="navigate('challenges')">VER TODOS →</button></div>
+  <div id="homeChallenges" class="stack"></div>
+  <div class="section-head"><h2>Objetivos principales</h2><button class="text-btn" onclick="navigate('goals')">VER TODOS →</button></div>
+  <div id="homeGoals" class="stack"></div>
+</section>
+<section id="training" class="page">
+  <div class="page-title"><div class="eyebrow">PLANIFICACIÓN</div><h1>Training<span>.</span></h1><p class="muted">Tu semana híbrida. Editable y adaptable.</p></div>
+  <div id="routineList" class="stack"></div>
+</section>
+<section id="session" class="page">
+  <button class="back" onclick="navigate('training')">← VOLVER A TRAINING</button>
+  <div class="page-title"><div class="eyebrow">SESIÓN EN CURSO</div><h1 id="sessionTitle">Entrenamiento</h1><p class="muted">Compara lo previsto con lo que haces realmente.</p></div>
+  <div id="exerciseList" class="stack"></div>
+  <button class="primary full" onclick="finishWorkout()">FINALIZAR Y GUARDAR SESIÓN ✓</button>
+</section>
+<section id="progress" class="page">
+  <div class="page-title"><div class="eyebrow">DATOS REALES</div><h1>Progress<span>.</span></h1><p class="muted">Tu evolución, sin estimaciones disfrazadas de resultados.</p></div>
+  <div class="stats-grid"><article class="stat"><span>SESIONES GUARDADAS</span><strong id="totalSessions">0</strong></article><article class="stat"><span>MEJOR MARCA</span><strong id="bestMark">—</strong><small>dominadas estrictas</small></article></div>
+  <div class="section-head"><h2>Historial reciente</h2></div><div id="history" class="stack"></div>
+  <div class="section-head"><h2>Objetivos y progreso</h2></div><div id="progressGoals" class="stack"></div>
+</section>
+<section id="goals" class="page">
+  <div class="page-title"><div class="eyebrow">LARGO PLAZO</div><h1>Main goals<span>.</span></h1><p class="muted">Metas deportivas que guían tu planificación.</p></div>
+  <div id="goalsList" class="stack"></div>
+  <button class="secondary full" onclick="addGoal()">＋ AÑADIR OBJETIVO</button>
+</section>
+<section id="challenges" class="page">
+  <div class="page-title"><div class="eyebrow">OBJETIVOS ADICIONALES</div><h1>Challenges<span>.</span></h1><p class="muted">Pequeños retos que conviven con tu rutina principal.</p></div>
+  <div id="challengeList" class="stack"></div>
+  <button class="primary full" onclick="addChallenge()">＋ CREAR RETO</button>
+</section>
+<section id="coach" class="page">
+  <div class="page-title"><div class="eyebrow">PROGRESIÓN ADAPTATIVA</div><h1>Adaptive<br><em>coach.</em></h1><p class="muted">Recomendaciones basadas en tus registros reales.</p></div>
+  <article class="coach-card"><div class="tag">REGLAS DE PROGRESIÓN · V1</div><h3>Entrena con datos, no por calendario.</h3><p>Si completas todas las series con buena técnica y esfuerzo controlado, la próxima sesión puede subir ligeramente. Si no alcanzas lo previsto, mantiene la carga o reduce el volumen. Las molestias siempre tienen prioridad.</p></article>
+  <div class="section-head"><h2>Revisión semanal</h2></div><div id="coachReview" class="stack"></div>
+  <button class="secondary full" onclick="weeklyReview()">REVISAR MI SEMANA</button>
+  <p class="fineprint">La adaptación automática de esta primera versión usa reglas locales sencillas; no es una evaluación médica ni sustituye criterio profesional.</p>
+</section>
+<section id="profile" class="page">
+  <div class="page-title"><div class="eyebrow">CONFIGURACIÓN</div><h1>Profile<span>.</span></h1></div>
+  <article class="panel"><h3>Perfil deportivo</h3><label>Peso actual (kg)<input id="bodyWeight" type="number" step=".1" placeholder="72"></label><label>Objetivo de peso (kg)<input id="targetWeight" type="number" step=".1" placeholder="80"></label><button class="primary full" onclick="saveProfile()">GUARDAR PERFIL</button></article>
+  <article class="panel appearance-panel">
+<div class="eyebrow">PERSONALIZACIÓN</div><h3>Apariencia</h3><p class="muted">Estilo Natural / Premium. Elige tu color de acento.</p>
+<div class="theme-grid">
+<button class="theme-option" data-theme="sand" onclick="setTheme('sand')"><i style="--swatch:#a66b43"></i>Arena</button>
+<button class="theme-option" data-theme="olive" onclick="setTheme('olive')"><i style="--swatch:#68754a"></i>Oliva</button>
+<button class="theme-option" data-theme="forest" onclick="setTheme('forest')"><i style="--swatch:#34745b"></i>Bosque</button>
+<button class="theme-option" data-theme="terracotta" onclick="setTheme('terracotta')"><i style="--swatch:#b85f43"></i>Terracota</button>
+<button class="theme-option" data-theme="ocean" onclick="setTheme('ocean')"><i style="--swatch:#52788b"></i>Azul piedra</button>
+<button class="theme-option" data-theme="burgundy" onclick="setTheme('burgundy')"><i style="--swatch:#873f50"></i>Granate</button>
+</div><label>Color personalizado<input id="customAccent" type="color" value="#68754a" onchange="setCustomTheme(this.value)"></label>
+<div class="theme-preview"><span class="preview-dot"></span><strong id="themeName">Oliva</strong><small>Vista previa</small></div></article>
+<article class="panel"><h3>Datos y privacidad</h3><p class="muted">Los datos se guardan en este dispositivo mediante almacenamiento local. Esta versión no conecta todavía con Apple Health / Apple Watch.</p><button class="secondary full" onclick="exportData()">EXPORTAR MIS DATOS (JSON)</button><button class="danger full" onclick="resetData()">BORRAR TODOS LOS DATOS</button></article>
+</section>
+</main>
+<nav class="tabbar">
+<button class="tab active" data-page="home" onclick="navigate('home')"><b>⌂</b><span>HOME</span></button>
+<button class="tab" data-page="training" onclick="navigate('training')"><b>↗</b><span>TRAINING</span></button>
+<button class="tab" data-page="progress" onclick="navigate('progress')"><b>▥</b><span>PROGRESS</span></button>
+<button class="tab" data-page="coach" onclick="navigate('coach')"><b>✳</b><span>COACH</span></button>
+<button class="tab" data-page="challenges" onclick="navigate('challenges')"><b>⚑</b><span>CHALLENGES</span></button><button class="tab" data-page="profile" onclick="navigate('profile')"><b>◉</b><span>PERFIL</span></button>
+</nav>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>

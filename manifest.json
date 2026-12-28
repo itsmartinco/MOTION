@@ -1,0 +1,10 @@
+{
+  "name": "MOTION Training OS",
+  "short_name": "MOTION",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101311",
+  "theme_color": "#101311",
+  "description": "Tu diario de entrenamiento híbrido",
+  "icons": []
+}
