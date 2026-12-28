@@ -22,7 +22,8 @@ let state=JSON.parse(localStorage.getItem("motionState")||"null")||{routine:defa
  {name:"Peso corporal",current:72,target:80,unit:"kg",deadline:"2027-12-01"},
  {name:"Front lever",current:0,target:1,unit:"skill",deadline:"2027-12-01"}],
  challenges:[{name:"100 flexiones",target:100,unit:"reps",daily:30,done:0,active:true,when:"Al despertar"}],sessions:[],profile:{}};
-function save(){localStorage.setItem("motionState",JSON.stringify(state));render()}\n
+function save(){localStorage.setItem("motionState",JSON.stringify(state));render()}
+
 const themes={sand:{name:"Arena",color:"#a66b43"},olive:{name:"Oliva",color:"#68754a"},forest:{name:"Bosque",color:"#34745b"},terracotta:{name:"Terracota",color:"#b85f43"},ocean:{name:"Azul piedra",color:"#52788b"},burgundy:{name:"Granate",color:"#873f50"}};
 function applyTheme(){const t=themes[state.theme]||{name:"Personalizado",color:state.customAccent||"#68754a"};document.documentElement.style.setProperty("--accent",t.color);document.documentElement.style.setProperty("--accent-soft",hexRgba(t.color,.13));document.documentElement.style.setProperty("--accent-ink",contrastInk(t.color));const n=el("themeName");if(n)n.textContent=t.name;const p=el("customAccent");if(p&&state.customAccent)p.value=state.customAccent;document.querySelectorAll(".theme-option").forEach(b=>b.classList.toggle("selected",b.dataset.theme===state.theme))}
 function hexRgba(h,a){let n=parseInt(h.replace("#",""),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
@@ -32,7 +33,7 @@ function setCustomTheme(c){state.theme="custom";state.customAccent=c;applyTheme(
 
 function navigate(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(p).classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===p));render()}
 function el(id){return document.getElementById(id)}
-function pct(a,b){return Math.max(0,Math.min(100,Math.round(a/b*100)))}
+function pct(a,b){if(!Number.isFinite(+a)||!Number.isFinite(+b)||+b<=0)return 0;return Math.max(0,Math.min(100,Math.round(+a/+b*100)))}
 function card(title,sub,percent,right=""){return `<article class="item-card"><div class="row"><strong>${title}</strong><span class="pill">${right||percent+"%"}</span></div><div class="small">${sub}</div><div class="progress"><i style="width:${percent}%"></i></div></article>`}
 function render(){
  el("weekSessions").textContent=state.sessions.length;el("activeChallenges").textContent=state.challenges.filter(c=>c.active).length;
@@ -40,7 +41,7 @@ function render(){
  const maxPull=state.sessions.flatMap(s=>s.exercises||[]).filter(e=>e.name.toLowerCase().includes("dominada")).reduce((m,e)=>Math.max(m,...(e.actual||[]).map(x=>+x.reps||0)),0);
  el("bestMark").textContent=maxPull||"—";
  el("routineList").innerHTML=state.routine.map((r,i)=>`<article class="item-card"><div class="row"><span class="tag">${r.day}</span><span class="pill">${r.run?"RUNNING":"FUERZA"}</span></div><h3>${r.name}</h3><p class="muted">${r.desc}</p><button class="secondary full" onclick="startWorkout(${i})">VER SESIÓN →</button></article>`).join("");
- el("homeChallenges").innerHTML=state.challenges.filter(c=>c.active).slice(0,2).map((c,i)=>`<article class="item-card"><div class="row"><strong>${c.name}</strong><span class="pill lime">${c.daily}/día</span></div><div class="small">${c.when||"Cuando quieras"} · ${c.done||0}/${c.target} acumuladas</div><button class="secondary full" onclick="logChallenge(${i})">＋ REGISTRAR AVANCE</button></article>`).join("")||'<p class="muted">Todavía no tienes retos activos.</p>';
+ el("homeChallenges").innerHTML=state.challenges.map((c,i)=>({c,i})).filter(x=>x.c.active).slice(0,2).map(({c,i})=>`<article class="item-card"><div class="row"><strong>${c.name}</strong><span class="pill lime">${c.daily}/día</span></div><div class="small">${c.when||"Cuando quieras"} · ${c.done||0}/${c.target} acumuladas</div><button class="secondary full" onclick="logChallenge(${i})">＋ REGISTRAR AVANCE</button></article>`).join("")||'<p class="muted">Todavía no tienes retos activos.</p>';
  el("homeGoals").innerHTML=state.goals.slice(0,3).map(g=>card(g.name,`Actual: ${g.current} ${g.unit} · Objetivo: ${g.target} ${g.unit}`,pct(g.current,g.target))).join("");
  el("goalsList").innerHTML=state.goals.map((g,i)=>`<article class="item-card"><div class="row"><strong>${g.name}</strong><span class="pill">${g.deadline||"Sin fecha"}</span></div><div class="small">Actual: ${g.current} ${g.unit}${g.weight!==undefined?" · +"+g.weight+" kg":""} &nbsp; / &nbsp; Objetivo: ${g.target} ${g.unit}${g.targetWeight!==undefined?" · +"+g.targetWeight+" kg":""}</div><div class="progress"><i style="width:${pct(g.current,g.target)}%"></i></div><button class="text-btn" onclick="editGoal(${i})">EDITAR OBJETIVO</button></article>`).join("");
  el("challengeList").innerHTML=state.challenges.map((c,i)=>`<article class="item-card"><div class="row"><strong>${c.name}</strong><span class="pill ${c.active?"lime":""}">${c.active?"ACTIVO":"PAUSADO"}</span></div><p class="muted">Objetivo ${c.target} ${c.unit} · Plan diario ${c.daily} · ${c.when||"Horario libre"}</p><div class="progress"><i style="width:${pct(c.done||0,c.target)}%"></i></div><div class="row"><span class="small">Acumulado: ${c.done||0}/${c.target}</span><button class="text-btn" onclick="logChallenge(${i})">REGISTRAR +</button></div></article>`).join("");
